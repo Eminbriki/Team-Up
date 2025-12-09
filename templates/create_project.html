@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Project - Team Up</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Create New Project</h1>
+
+<form id="projectForm">
+    <input id="title" placeholder="Project Title" required>
+    <textarea id="description" placeholder="Project Description" required></textarea>
+    <input id="supervisor" placeholder="Supervisor (e.g., Prof. Hahn)" required>
+    <input id="study_programs" placeholder="Allowed Study Programs (e.g., IN, WI, BIS)" required>
+    <button type="submit">Create Project</button>
+</form>
+
+<script>
+document.getElementById("projectForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = new URLSearchParams();
+    data.append("title", document.getElementById("title").value);
+    data.append("description", document.getElementById("description").value);
+    data.append("supervisor", document.getElementById("supervisor").value);
+    data.append("study_programs", document.getElementById("study_programs").value);
+
+    const res = await fetch("/api/create_project", {
+        method: "POST",
+        body: data,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }
+    });
+
+    const json = await res.json();
+    alert("Project created! ID: " + json.project_id);
+});
+</script>
+
+</body>
+</html>
