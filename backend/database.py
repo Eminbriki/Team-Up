@@ -26,11 +26,27 @@ def setup_database():
         id TEXT PRIMARY KEY,
         title TEXT,
         description TEXT,
+        long_description TEXT,
         supervisor TEXT,
+        skills TEXT,
+        ects INTEGER,
+        pdf_url TEXT,
         study_programs TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
+
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS applications (
+        id TEXT PRIMARY KEY,
+        user_id TEXT,
+        project_id TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(user_id, project_id)
+    )
+    """)
+
 
 
     conn.commit()

@@ -1,19 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Create Project - Team Up</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <title>Create Project</title>
+    <link rel="stylesheet" href="/static/style.css?v=1.0">
 </head>
 <body>
 
-<h1>Create New Project</h1>
+<div class="topbar">
+    <img src="/static/logo1.png" class="logo">
+
+    <nav>
+        <a href="/">Create User</a>
+        <a href="/projects">View Projects</a>
+        <a href="/create_project">Create Project</a>
+    </nav>
+</div>
+
+
+<h1>Create Project</h1>
 
 <form id="projectForm">
-    <input id="title" placeholder="Project Title" required>
-    <textarea id="description" placeholder="Project Description" required></textarea>
-    <input id="supervisor" placeholder="Supervisor (e.g., Prof. Hahn)" required>
-    <input id="study_programs" placeholder="Allowed Study Programs (e.g., IN, WI, BIS)" required>
-    <button type="submit">Create Project</button>
+    <input id="title" placeholder="Project Title">
+    <input id="description" placeholder="Description">
+    <input id="supervisor" placeholder="Supervisor">
+    <input id="study_programs" placeholder="Study Programs (comma separated)">
+    <input id="long_description" placeholder="Long Description">
+    <input id="skills" placeholder="Skills Required">
+    <input id="ects" placeholder="ECTS" type="number">
+    <input id="pdf_url" placeholder="PDF URL">
+    <button>Create Project</button>
 </form>
 
 <script>
@@ -25,6 +40,11 @@ document.getElementById("projectForm").addEventListener("submit", async (e) => {
     data.append("description", document.getElementById("description").value);
     data.append("supervisor", document.getElementById("supervisor").value);
     data.append("study_programs", document.getElementById("study_programs").value);
+    data.append("long_description", document.getElementById("long_description").value);
+    data.append("skills", document.getElementById("skills").value);
+    data.append("ects", document.getElementById("ects").value);
+    data.append("pdf_url", document.getElementById("pdf_url").value);
+
 
     const res = await fetch("/api/create_project", {
         method: "POST",
@@ -33,7 +53,7 @@ document.getElementById("projectForm").addEventListener("submit", async (e) => {
     });
 
     const json = await res.json();
-    alert("Project created! ID: " + json.project_id);
+    alert("Project created: " + json.project_id);
 });
 </script>
 

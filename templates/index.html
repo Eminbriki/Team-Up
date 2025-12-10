@@ -2,11 +2,24 @@
 <html>
 <head>
     <title>Team Up MVP</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=1.0">
 </head>
 <body>
 
-<h1>Start Building</h1>
+<div class="topbar">
+    <img src="/static/logo1.png" class="logo">
+
+    <nav>
+        <a href="/">Create User</a>
+        <a href="/projects">View Projects</a>
+        <a href="/create_project">Create Project</a>
+    </nav>
+</div>
+
+
+
+
+<h1>Create User</h1>
 
 <form id="userForm">
     <input id="first_name" placeholder="First Name">
@@ -16,7 +29,6 @@
     <input id="study_program" placeholder="Study Program">
     <button>Create Profile</button>
 </form>
-
 
 <script src="/static/script.js"></script>
 </body>

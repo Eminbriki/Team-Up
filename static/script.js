@@ -15,5 +15,8 @@ document.getElementById("userForm").addEventListener("submit", async (e) => {
     });
 
     const json = await res.json();
-    alert("User created: " + json.user_id);
+    alert("User created!");
+
+    // ⭐ Store user ID locally
+    localStorage.setItem("user_id", json.user_id);
 });

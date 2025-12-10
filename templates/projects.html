@@ -2,13 +2,27 @@
 <html>
 <head>
     <title>Team Up - Projects</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=1.0">
 </head>
 <body>
 
-<h1>Project List</h1>
+<div class="topbar">
+    <img src="/static/logo1.png" class="logo">
 
-<div id="projectList"></div>
+    <nav>
+        <a href="/">Create User</a>
+        <a href="/projects">View Projects</a>
+        <a href="/create_project">Create Project</a>
+    </nav>
+</div>
+
+
+
+<h1>Available Projects</h1>
+
+<div class="page-container">
+    <div id="projectList"></div>
+</div>
 
 <script>
 async function loadProjects() {
@@ -19,20 +33,56 @@ async function loadProjects() {
     container.innerHTML = "";
 
     data.projects.forEach(p => {
+        const detailsId = "details_" + p.id;
+
         const card = document.createElement("div");
-        card.style.border = "1px solid #ccc";
-        card.style.padding = "15px";
-        card.style.margin = "10px 0";
+        card.className = "project-card";
 
         card.innerHTML = `
             <h2>${p.title}</h2>
-            <p><b>Description:</b> ${p.description}</p>
             <p><b>Supervisor:</b> ${p.supervisor}</p>
-            <p><b>Study programs:</b> ${p.study_programs}</p>
+            <p>${p.description}</p>
+
+            <button onclick="toggleDetails('${detailsId}')">Show More</button>
+            <button onclick="apply('${p.id}')">Apply</button>
+
+            <div id="${detailsId}" class="details">
+                <p><b>ECTS:</b> ${p.ects}</p>
+                <p><b>Skills:</b> ${p.skills}</p>
+                <p><b>Long Description:</b> ${p.long_description}</p>
+                <a href="${p.pdf_url}" target="_blank"><b>Download PDF</b></a>
+            </div>
         `;
 
         container.appendChild(card);
     });
+}
+
+function toggleDetails(id) {
+    const sec = document.getElementById(id);
+    sec.style.display = sec.style.display === "none" ? "block" : "none";
+}
+
+async function apply(project_id) {
+    const user_id = localStorage.getItem("user_id");
+
+    if (!user_id) {
+        alert("Create an account first!");
+        return;
+    }
+
+    const data = new URLSearchParams();
+    data.append("user_id", user_id);
+    data.append("project_id", project_id);
+
+    const res = await fetch("/api/apply", {
+        method: "POST",
+        body: data,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }
+    });
+
+    const json = await res.json();
+    alert(json.message);
 }
 
 loadProjects();

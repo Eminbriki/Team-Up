@@ -53,7 +53,11 @@ def list_users():
 def create_project(
     title: str = Form(...),
     description: str = Form(...),
+    long_description: str = Form(...),
     supervisor: str = Form(...),
+    skills: str = Form(...),
+    ects: int = Form(...),
+    pdf_url: str = Form(...),
     study_programs: str = Form(...)
 ):
     conn = get_connection()
@@ -62,14 +66,19 @@ def create_project(
     project_id = str(uuid.uuid4())
 
     cursor.execute("""
-        INSERT INTO projects (id, title, description, supervisor, study_programs)
-        VALUES (?, ?, ?, ?, ?)
-    """, (project_id, title, description, supervisor, study_programs))
+        INSERT INTO projects (
+            id, title, description, long_description, supervisor, 
+            skills, ects, pdf_url, study_programs
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (project_id, title, description, long_description, supervisor,
+          skills, ects, pdf_url, study_programs))
 
     conn.commit()
     conn.close()
 
     return {"message": "Project created", "project_id": project_id}
+
 
 @app.get("/api/projects")
 def get_projects():
@@ -89,3 +98,22 @@ def projects_page():
 def create_project_page():
     return FileResponse("templates/create_project.html")
 
+@app.post("/api/apply")
+def apply_to_project(user_id: str = Form(...), project_id: str = Form(...)):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    application_id = str(uuid.uuid4())
+
+    try:
+        cursor.execute("""
+            INSERT INTO applications (id, user_id, project_id)
+            VALUES (?, ?, ?)
+        """, (application_id, user_id, project_id))
+    except:
+        return {"message": "Already applied"}
+
+    conn.commit()
+    conn.close()
+
+    return {"message": "Application submitted", "application_id": application_id}
